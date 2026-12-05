@@ -277,6 +277,7 @@
       <a href="#capacity">Capacity Added</a>
       <a href="#total-energy">Total Energy System</a>
       <a href="#power-generation">Power Generation</a>
+      <a href="#co2-emissions">CO₂ Emissions</a>
       <a href="#imports">Fossil Fuel Imports</a>
       <a href="#benchmarks">Import Price Benchmarks</a>
       <a href="#ev-transition">EV Transition</a>
@@ -602,6 +603,22 @@
       </div>
     </div>
 
+    <p class="section-label" id="co2-emissions">CO₂ Emissions — Rolling Annual Total</p>
+    <div class="chart-row-equal">
+      <div class="chart-box">
+        <div class="chart-title">China CO₂ Emissions (12-Month Rolling Sum)</div>
+        <div class="chart-subtitle">MtCO₂ per year · Jan 2016 – present · quarterly update</div>
+        <canvas id="co2-rolling-sum"></canvas>
+        <p class="chart-source">Source: <a href="https://www.carbonbrief.org/" target="_blank" rel="noopener">CarbonBrief</a> / <a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a> · Used with permission · <a href="#co2-method">Methodology</a></p>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Year-on-Year Change</div>
+        <div class="chart-subtitle">Percent · 12-month rolling basis · green = declining</div>
+        <canvas id="co2-yoy"></canvas>
+        <p class="chart-source">Source: <a href="https://www.carbonbrief.org/" target="_blank" rel="noopener">CarbonBrief</a> / <a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a> · Used with permission</p>
+      </div>
+    </div>
+
     <p class="section-label">Coal Fleet — Capacity and Utilisation</p>
     <div class="chart-box full">
       <div class="chart-title">Coal Capacity Added and Retired</div>
@@ -823,6 +840,7 @@
           <tr><td><a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN ComTrade</a></td><td>Import flows by country of origin, 2020–2024</td></tr>
           <tr><td><a href="https://ember-energy.org/" target="_blank" rel="noopener">Ember</a></td><td>Power generation by source, grid carbon intensity, installed wind and solar capacity</td></tr>
           <tr><td><a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a> (Centre for Research on Energy and Clean Air)</td><td>Monthly capacity additions by source (thermal, nuclear, hydro, wind, solar)</td></tr>
+          <tr><td><a href="https://www.carbonbrief.org/" target="_blank" rel="noopener">CarbonBrief</a> / <a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a></td><td>China total CO₂ emissions — rolling 12-month sum (MtCO₂/yr), Jan 2016 – present. Reproduced with permission of CarbonBrief. Quarterly update cadence.</td></tr>
           <tr><td>CPCA (China Passenger Car Association) via <a href="https://x.com/leRaffl" target="_blank" rel="noopener">@leRaffl</a></td><td>Monthly passenger car retail and wholesale sales by drivetrain: BEV, PHEV, EREV, ICE</td></tr>
           <tr><td>Computed — Weibull fleet model</td><td>Monthly crude oil displacement (mb/d) and primary energy balance (TWh) from China's EV fleet; auto-rebuilt after each CPCA update</td></tr>
           <tr><td>NEA (National Energy Administration, China)</td><td>Annual cumulative new-type battery storage capacity (GW, GWh) and duration ratio; updated once per year from the NEA year-end press conference</td></tr>
@@ -867,6 +885,11 @@
 
       <p><strong>January and February reporting (NBS / GACC)</strong></p>
       <p>NBS and GACC never publish January data in isolation. The two months are always combined and released together as a January–February figure. From 2026 onwards, the dashboard separates January and February for GACC import data by subtracting the standalone February value from the combined total. Year-on-year fields for both months are left empty because comparable monthly breakdowns for 2025 are not available.</p>
+
+      <p id="co2-method"><strong>CO₂ emissions — rolling 12-month sum (CarbonBrief / CREA)</strong></p>
+      <p>The CO₂ emissions series is sourced from <a href="https://www.carbonbrief.org/" target="_blank" rel="noopener">CarbonBrief</a> in collaboration with <a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a> (Centre for Research on Energy and Clean Air) and reproduced on this dashboard with the explicit permission of CarbonBrief. The series tracks China's total energy-related CO₂ emissions as a rolling 12-month sum, expressed in million tonnes of CO₂ per year (MtCO₂/yr). The rolling sum smooths the strong seasonal pattern in Chinese energy data and makes the structural trend — whether emissions are growing or contracting — directly readable from a single line.</p>
+      <p>The underlying data draw on official Chinese statistics for fossil fuel production and consumption, power generation, and energy imports, supplemented by CREA's own estimates for sectors and months where official data is delayed or incomplete. For a full account of the methodology, see the <a href="https://www.carbonbrief.org/analysis/chinas-co2-emissions-have-now-peaked-what-next/" target="_blank" rel="noopener">CarbonBrief China CO₂ tracker</a>.</p>
+      <p>CarbonBrief publishes updates to this series quarterly; the next release is expected in January or February 2027. The year-on-year change shown in the second chart is the percentage difference between the 12-month rolling sum for a given month and the same month one year earlier. A note on the series: in months where the computed year-on-year change exceeds +10 percent, the series records exactly 0.1 (i.e. +10 percent); those capped values appear in the early COVID-rebound months of early 2021.</p>
 
       <p><strong>Capacity additions (CREA)</strong></p>
       <p><a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a> publishes capacity addition data with a two-month delay. The figures shown for a given month therefore reflect what was actually built two months earlier. Where the chart label reads "January to June 2026," the underlying data runs from November 2025 to April 2026.</p>
@@ -1060,7 +1083,8 @@
       fetchCSV('data/transport/china_car_sales_projection.csv'),
       fetchCSV('data/transport/fuel_savings.csv'),
       fetchCSV('data/fuel-imports/gacc_imports_manual.csv').catch(() => []),
-    ]).then(([ep, cap, ec, fs, gc, coal, crudeoil, lng, pipe, eb, wb, gemCoal, carRetail, carProj, fuelSavings, gcManual]) => {
+      fetchCSV('data/reference/crea_co2_12m_sum.csv').catch(() => []),
+    ]).then(([ep, cap, ec, fs, gc, coal, crudeoil, lng, pipe, eb, wb, gemCoal, carRetail, carProj, fuelSavings, gcManual, co2data]) => {
       // GACC-Importe: CEM-Pipeline primär, GACC-Handelsbilanz-Fallback für
       // Monate, die die Energiebilanz-Pipeline noch nicht erzeugt hat.
       gc = mergeByPeriod(gc, gcManual);
@@ -1072,6 +1096,7 @@
       buildBenchmarkSection(gc, wb);
       buildTransportSection(carRetail, carProj);
       buildFuelSavingsSection(fuelSavings);
+      buildCO2Section(co2data);
     }).catch(err => {
       console.error('Data load failed:', err);
       document.getElementById('header-period').textContent = 'data error';
@@ -2863,6 +2888,94 @@
         }
       });
     } /* end buildStorageSection */
+
+    /* ══════════════════════════════════════════
+       CO₂ EMISSIONS (CarbonBrief / CREA)
+    ══════════════════════════════════════════ */
+    function buildCO2Section(co2) {
+      if (!co2 || !co2.length) return;
+
+      const labels = co2.map(r => r.date.slice(0, 7));
+      const values = co2.map(r => +(+r.CO2_12m_mean).toFixed(0));
+      const yoy    = co2.map(r => +(+r.YoY_12m * 100).toFixed(2));
+
+      const xAxis = {
+        grid: { color: '#1e1a3a' },
+        ticks: {
+          callback: (_, i) => labels[i] && labels[i].slice(5, 7) === '01' ? labels[i].slice(0, 4) : '',
+          maxRotation: 0, minRotation: 0
+        }
+      };
+
+      /* Chart 1 — rolling sum line */
+      new Chart(document.getElementById('co2-rolling-sum'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'CO₂ 12m rolling sum',
+            data: values,
+            borderColor: RED,
+            backgroundColor: 'rgba(122,4,4,0.09)',
+            fill: true,
+            borderWidth: 2.5,
+            pointRadius: 0,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true, animation: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: 'index', intersect: false,
+              callbacks: { label: ctx => ctx.raw.toLocaleString() + ' MtCO₂/yr' }
+            }
+          },
+          scales: {
+            x: xAxis,
+            y: {
+              grid: { color: '#1e1a3a' },
+              min: 9000, max: 12500,
+              ticks: { stepSize: 500, callback: v => (v / 1000).toFixed(1) + ' Gt' }
+            }
+          }
+        }
+      });
+
+      /* Chart 2 — YoY change bars, green = declining */
+      new Chart(document.getElementById('co2-yoy'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'YoY change',
+            data: yoy,
+            backgroundColor: yoy.map(v => v < 0 ? 'rgba(42,180,100,0.80)' : 'rgba(180,46,46,0.75)'),
+            borderWidth: 0,
+            barPercentage: 1.0,
+            categoryPercentage: 1.0
+          }]
+        },
+        options: {
+          responsive: true, animation: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: 'index', intersect: false,
+              callbacks: { label: ctx => 'YoY: ' + (ctx.raw >= 0 ? '+' : '') + ctx.raw.toFixed(1) + '%' }
+            }
+          },
+          scales: {
+            x: xAxis,
+            y: {
+              grid: { color: '#1e1a3a' },
+              ticks: { callback: v => (v >= 0 ? '+' : '') + v.toFixed(0) + '%' }
+            }
+          }
+        }
+      });
+    } /* end buildCO2Section */
 
   </script>
 
