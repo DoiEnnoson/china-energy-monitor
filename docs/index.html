@@ -2948,6 +2948,8 @@
       });
 
       /* Chart 2 — YoY change bars, green = declining */
+      const yoyMin = Math.floor(Math.min(...yoy)) - 2;
+      const yoyMax = Math.ceil(Math.max(...yoy))  + 2;
       new Chart(document.getElementById('co2-yoy'), {
         type: 'bar',
         data: {
@@ -2973,6 +2975,7 @@
           scales: {
             x: xAxis,
             y: {
+              min: yoyMin, max: yoyMax,
               grid: { color: '#1e1a3a' },
               ticks: { callback: v => (v >= 0 ? '+' : '') + v.toFixed(0) + '%' }
             }
