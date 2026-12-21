@@ -204,7 +204,7 @@ def main():
         print(f"  Latest historical : {latest['period']} — {latest['crude_disp_mb_d']:.3f} mb/d")
     if not aug26.empty:
         r = aug26.iloc[0]
-        print(f"  Aug 2026 (target ~0.96 mb/d): {r['crude_disp_mb_d']:.3f} mb/d")
+        print(f"  Aug 2026 (target ~0.86 mb/d): {r['crude_disp_mb_d']:.3f} mb/d")
     if not y2026.empty:
         total_mb  = y2026['crude_disp_mb_month'].sum()
         total_twh = y2026['pe_net_twh'].sum()
