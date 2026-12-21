@@ -2355,7 +2355,7 @@
             { label: 'Gas',       data: allPeriods.map(p => +((lngVal[p] || 0) + (pipeVal[p] || 0)).toFixed(2)), backgroundColor: GAS_C, borderWidth: 0 },
           ]
         },
-        options: stackedOpts(allPeriods, 'bn', 45, 10)
+        options: stackedOpts(allPeriods, 'bn', undefined, 10)
       });
 
       /* ── Overview 2: Total by Quantity (ComTrade only) ── */
