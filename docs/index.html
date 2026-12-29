@@ -793,85 +793,93 @@
       </div>
     </div>
 
-    <!-- ── FUEL SAVINGS ── -->
+    <!-- ── EV OIL DISPLACEMENT ── -->
     <p class="section-label" id="fuel-savings">EV Oil Displacement</p>
 
-    <div class="annual-kachel">
-      <div class="annual-label" id="ev-annual-label">EST. OIL DISPLACED &middot; FULL YEAR —</div>
-      <div class="annual-values">
-        <div class="annual-val-block">
-          <span class="annual-main" id="ev-annual-fuel-mb">—</span>
-          <span class="annual-unit">million barrels</span>
-          <div><span class="annual-type">fuel</span> <span class="annual-paren" id="ev-annual-fuel-mbd"></span></div>
+    <div style="display:flex;gap:var(--gap);align-items:stretch;flex-wrap:wrap;margin-bottom:var(--gap)">
+      <div class="annual-kachel" style="flex:1;min-width:280px;margin-bottom:0;width:auto">
+        <div class="annual-label" id="ev-annual-label">EST. OIL DISPLACED &middot; FULL YEAR &mdash;</div>
+        <div class="annual-values">
+          <div class="annual-val-block">
+            <span class="annual-main" id="ev-annual-fuel-mb">—</span>
+            <span class="annual-unit">million barrels</span>
+            <div><span class="annual-type">fuel</span> <span class="annual-paren" id="ev-annual-fuel-mbd"></span></div>
+          </div>
+          <div class="annual-val-block">
+            <span class="annual-main" id="ev-annual-crude-mb">—</span>
+            <span class="annual-unit">million barrels</span>
+            <div><span class="annual-type">crude equivalent</span> <span class="annual-paren" id="ev-annual-crude-mbd"></span></div>
+          </div>
         </div>
-        <div class="annual-val-block">
-          <span class="annual-main" id="ev-annual-crude-mb">—</span>
-          <span class="annual-unit">million barrels</span>
-          <div><span class="annual-type">crude equivalent</span> <span class="annual-paren" id="ev-annual-crude-mbd"></span></div>
-        </div>
+        <div class="annual-sub" id="ev-annual-sub">loading&hellip;</div>
+        <div class="annual-sub">Including buses (own estimate, about 0.06 mb/d): about 0.91 mb/d. Adding two- and three-wheelers and light commercial vehicles at IEA values for 2025: about 1.0 mb/d. See <a href="#fuel-savings-method" style="color:inherit;text-decoration:underline">methodology</a> and the <a href="https://chinaenergymonitor.substack.com/p/how-much-oil-chinas-electric-vehicles?r=9ero15&amp;utm_campaign=post&amp;utm_medium=web&amp;showWelcomeOnShare=true" style="color:inherit;text-decoration:underline">background article on Substack</a> on why this estimate differs from others.</div>
       </div>
-      <div class="annual-sub" id="ev-annual-sub">loading…</div>
-      <div class="annual-sub">Including buses (own estimate, about 0.06 mb/d): about 0.91 mb/d. Adding two- and three-wheelers and light commercial vehicles at IEA values for 2025: about 1.0 mb/d. See <a href="#fuel-savings-method" style="color:inherit;text-decoration:underline">methodology</a> and the <a href="https://chinaenergymonitor.substack.com/p/how-much-oil-chinas-electric-vehicles?r=9ero15&amp;utm_campaign=post&amp;utm_medium=web&amp;showWelcomeOnShare=true" style="color:inherit;text-decoration:underline">background article on Substack</a> on why this estimate differs from others.</div>
+      <div class="kpi-box" style="flex:0 0 210px">
+        <div class="kpi-label" id="ev-kpi-total-label">Total displacement</div>
+        <div class="kpi-value" id="ev-kpi-total-value">—</div>
+        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">barrels/day &middot; gasoline + diesel</div>
+      </div>
+    </div>
+
+    <div class="chart-box" style="margin-bottom:var(--gap)">
+      <div class="chart-title">EV Oil Displacement: Passenger Cars + Trucks (&ge; 3.5 t)</div>
+      <div class="chart-subtitle">Fuel barrels per day &middot; quarterly &middot; passenger cars (gasoline) + trucks &ge; 3.5 t (diesel) &middot; buses excluded</div>
+      <canvas id="ev-chart-combined" height="110"></canvas>
+      <p class="chart-source">Source: China Energy Monitor &middot; ICCT Global EV Market Monitor &middot; <a href="#fuel-savings-method">Methodology</a></p>
     </div>
 
     <div style="display:flex;gap:var(--gap);flex-wrap:wrap;margin-bottom:var(--gap)">
       <div class="kpi-box">
         <div class="kpi-label" id="ev-kpi-pe-saved-label">PE saved</div>
         <div class="kpi-value" id="ev-kpi-pe-saved-value">—</div>
-        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">gross · cars + trucks ≥ 3.5 t · WTT 1.24/1.26</div>
+        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">gross &middot; cars + trucks &ge; 3.5 t &middot; WTT 1.24/1.26</div>
       </div>
       <div class="kpi-box" style="border-top-color:#4a6fa5">
         <div class="kpi-label" id="ev-kpi-pe-net-label">PE net</div>
         <div class="kpi-value" id="ev-kpi-pe-net-value">—</div>
-        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">net savings · fuel minus grid primary cost</div>
-      </div>
-      <div class="kpi-box gold">
-        <div class="kpi-label" id="ev-kpi-heavy-label">Heavy trucks</div>
-        <div class="kpi-value" id="ev-kpi-heavy-value">—</div>
-        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">b/d · diesel share 78% · 36.6 L/100 km</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-label" id="ev-kpi-medium-label">Medium trucks</div>
-        <div class="kpi-value" id="ev-kpi-medium-value">—</div>
-        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">b/d · diesel share 100% · 11.0 L/100 km</div>
+        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">net savings &middot; fuel savings minus grid primary cost</div>
       </div>
     </div>
 
     <div class="chart-box" style="margin-bottom:var(--gap)">
-      <div class="chart-title">EV Oil Displacement: Passenger Cars + Trucks (≥ 3.5 t)</div>
-      <div class="chart-subtitle">Fuel barrels per day · quarterly · passenger cars (gasoline) + trucks ≥ 3.5 t (diesel) · buses excluded</div>
-      <canvas id="ev-chart-combined" height="110"></canvas>
-      <p class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · <a href="#fuel-savings-method">Methodology</a></p>
+      <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost</div>
+      <div class="chart-subtitle">TWh/quarter &middot; passenger cars + trucks &ge; 3.5 t &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net (line)</div>
+      <canvas id="ev-chart-energy" height="110"></canvas>
+      <p class="chart-source">Source: China Energy Monitor &middot; JEC WTW v5 &middot; <a href="#fuel-savings-method">Methodology</a></p>
     </div>
 
-    <div class="chart-row-equal">
-      <div class="chart-box">
-        <div class="chart-title">Primary Energy Balance: Fuel Savings vs. Grid Cost</div>
-        <div class="chart-subtitle">TWh/quarter · fuel savings (teal) · electricity primary cost (orange) · net (line)</div>
-        <canvas id="ev-chart-energy" height="110"></canvas>
-        <p class="chart-source">Source: China Energy Monitor · JEC WTW v5 · <a href="#fuel-savings-method">Methodology</a></p>
+    <div class="chart-box" style="margin-bottom:var(--gap)">
+      <div class="chart-title">Fuel Displaced by China's EV Fleet: Passenger Cars</div>
+      <div class="chart-subtitle">kb/d &middot; gasoline &middot; monthly</div>
+      <canvas id="ev-chart-pkw-displaced" height="110"></canvas>
+      <p class="chart-source">Source: China Energy Monitor &middot; CPCA &middot; Ou et al. 2019 &middot; <a href="#fuel-savings-method">Methodology</a></p>
+    </div>
+
+    <div class="chart-box" style="margin-bottom:var(--gap)">
+      <div class="chart-title">Primary Energy Balance: Passenger Cars</div>
+      <div class="chart-subtitle">TWh/month &middot; fuel savings (teal) &middot; electricity primary cost (orange) &middot; net PE savings (line)</div>
+      <canvas id="ev-chart-pkw-energy" height="110"></canvas>
+      <p class="chart-source">Source: China Energy Monitor &middot; JEC WTW v5 COG1 &middot; <a href="#fuel-savings-method">Methodology</a></p>
+    </div>
+
+    <div style="display:flex;gap:var(--gap);flex-wrap:wrap;margin-bottom:var(--gap)">
+      <div class="kpi-box gold">
+        <div class="kpi-label" id="ev-kpi-heavy-label">Heavy trucks</div>
+        <div class="kpi-value" id="ev-kpi-heavy-value">—</div>
+        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">b/d &middot; diesel share 78% &middot; 36.6 L/100 km</div>
       </div>
-      <div class="chart-box">
-        <div class="chart-title">Truck Oil Displacement (≥ 3.5 t)</div>
-        <div class="chart-subtitle">Diesel barrels per day · quarterly · heavy trucks (diesel share 78%) + medium trucks</div>
-        <canvas id="ev-chart-hdv" height="110"></canvas>
-        <p class="chart-source">Source: China Energy Monitor · ICCT Global EV Market Monitor · <a href="#fuel-savings-method">Methodology</a></p>
+      <div class="kpi-box">
+        <div class="kpi-label" id="ev-kpi-medium-label">Medium trucks</div>
+        <div class="kpi-value" id="ev-kpi-medium-value">—</div>
+        <div class="kpi-delta" style="color:var(--text2);font-size:0.72rem">b/d &middot; diesel share 100% &middot; 11.0 L/100 km</div>
       </div>
     </div>
 
-    <div class="chart-row-equal">
-      <div class="chart-box">
-        <div class="chart-title">Fuel Displaced by China's EV Fleet: Passenger Cars</div>
-        <div class="chart-subtitle">kb/d · gasoline · monthly</div>
-        <canvas id="ev-chart-pkw-displaced" height="110"></canvas>
-        <p class="chart-source">Source: China Energy Monitor · CPCA · Ou et al. 2019 · <a href="#fuel-savings-method">Methodology</a></p>
-      </div>
-      <div class="chart-box">
-        <div class="chart-title">Primary Energy Balance: Passenger Cars</div>
-        <div class="chart-subtitle">TWh/month · fuel savings (teal) · electricity primary cost (orange) · net (line)</div>
-        <canvas id="ev-chart-pkw-energy" height="110"></canvas>
-        <p class="chart-source">Source: China Energy Monitor · JEC WTW v5 COG1 · <a href="#fuel-savings-method">Methodology</a></p>
-      </div>
+    <div class="chart-box" style="margin-bottom:var(--gap)">
+      <div class="chart-title">Truck Oil Displacement (&ge; 3.5 t)</div>
+      <div class="chart-subtitle">Diesel barrels per day &middot; quarterly &middot; heavy trucks (diesel share 78%) + medium trucks (diesel share 100%)</div>
+      <canvas id="ev-chart-hdv" height="110"></canvas>
+      <p class="chart-source">Source: China Energy Monitor &middot; ICCT Global EV Market Monitor &middot; <a href="#fuel-savings-method">Methodology</a></p>
     </div>
 
     <p class="section-label-h1" id="about">About</p>
@@ -2809,6 +2817,8 @@
         return '~' + (Math.round(v / 1000) * 1000).toLocaleString('en-US');
       }
 
+      const elTotalLabel   = document.getElementById('ev-kpi-total-label');
+      const elTotalValue   = document.getElementById('ev-kpi-total-value');
       const elPeSavedLabel = document.getElementById('ev-kpi-pe-saved-label');
       const elPeSavedValue = document.getElementById('ev-kpi-pe-saved-value');
       const elPeNetLabel   = document.getElementById('ev-kpi-pe-net-label');
@@ -2818,6 +2828,8 @@
       const elMediumLabel  = document.getElementById('ev-kpi-medium-label');
       const elMediumValue  = document.getElementById('ev-kpi-medium-value');
 
+      if (elTotalLabel)   elTotalLabel.textContent   = `Total displacement ${lastQ}`;
+      if (elTotalValue)   elTotalValue.textContent   = roundKb(parseFloat(last.total_fuel_b_d));
       if (elPeSavedLabel) elPeSavedLabel.textContent = `PE saved ${lastQ}`;
       if (elPeSavedValue) elPeSavedValue.textContent = parseFloat(last.total_pe_saved_twh).toFixed(1) + ' TWh';
       if (elPeNetLabel)   elPeNetLabel.textContent   = `PE net ${lastQ}`;
