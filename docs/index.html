@@ -341,9 +341,9 @@
         <div class="kpi-delta" id="kpi-bev-share-yoy">—</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">EV Oil Displacement 2026 (est.)</div>
-        <div class="kpi-value">296.6 mb</div>
-        <div class="kpi-delta" style="color:var(--text2)">crude equiv. · 0.813 mb/d</div>
+        <div class="kpi-label" id="kpi-ev-annual-label">EV Oil Displacement 2026 (est.)</div>
+        <div class="kpi-value" id="kpi-ev-annual-value">—</div>
+        <div class="kpi-delta" id="kpi-ev-annual-delta" style="color:var(--text2)">crude equiv.</div>
       </div>
     </div>
 
@@ -369,7 +369,7 @@
 
     <p class="section-label">Latest Articles</p>
     <div class="article-grid">
-      <a class="article-card" href="https://chinaenergymonitor.substack.com/p/gulf-oil-returns-the-russian-pivot?r=9ero15" target="_blank" rel="noopener">
+      <a class="article-card" href="https://chinaenergymonitor.substack.com/p/gulf-oil-returns-the-russian-pivot" target="_blank" rel="noopener">
         <img src="cem-card-gulf.png" alt="Gulf Oil Returns: The Russian Pivot in China Never Happened" loading="lazy">
         <div class="card-title">Gulf Oil Returns: The Russian Pivot in China Never Happened</div>
       </a>
@@ -812,7 +812,7 @@
           </div>
         </div>
         <div class="annual-sub" id="ev-annual-sub">loading&hellip;</div>
-        <div class="annual-sub">Including buses (own estimate, about 0.06 mb/d): about 0.91 mb/d. Adding two- and three-wheelers and light commercial vehicles at IEA values for 2025: about 1.0 mb/d. See <a href="#fuel-savings-method" style="color:inherit;text-decoration:underline">methodology</a> and the <a href="https://chinaenergymonitor.substack.com/p/how-much-oil-chinas-electric-vehicles?r=9ero15&amp;utm_campaign=post&amp;utm_medium=web&amp;showWelcomeOnShare=true" style="color:inherit;text-decoration:underline">background article on Substack</a> on why this estimate differs from others.</div>
+        <div class="annual-sub">Including buses (own estimate, about 0.06 mb/d): about 0.91 mb/d. Adding two- and three-wheelers and light commercial vehicles at IEA values for 2025: about 1.0 mb/d. See <a href="#fuel-savings-method" style="color:inherit;text-decoration:underline">methodology</a> and the <a href="https://chinaenergymonitor.substack.com/p/how-much-oil-chinas-electric-vehicles" style="color:inherit;text-decoration:underline">background article on Substack</a> on why this estimate differs from others.</div>
       </div>
       <div class="kpi-box" style="flex:0 0 210px">
         <div class="kpi-label" id="ev-kpi-total-label">Total displacement</div>
@@ -926,7 +926,7 @@
           <tr><td><a href="https://www.carbonbrief.org/" target="_blank" rel="noopener">CarbonBrief</a> / <a href="https://energyandcleanair.org/" target="_blank" rel="noopener">CREA</a></td><td>China total CO₂ emissions — rolling 12-month sum (MtCO₂/yr), Jan 2016 – present. Reproduced with permission of CarbonBrief. Quarterly update cadence.</td></tr>
           <tr><td>CPCA (China Passenger Car Association) via <a href="https://x.com/leRaffl" target="_blank" rel="noopener">@leRaffl</a></td><td>Monthly passenger car retail and wholesale sales by drivetrain: BEV, PHEV, EREV, ICE</td></tr>
           <tr><td><a href="https://theicct.org/" target="_blank" rel="noopener">ICCT</a> (International Council on Clean Transportation) — Global EV Market Monitor</td><td>Quarterly zero-emission truck sales by segment: heavy trucks (&gt; 12 t) and medium trucks (3.5&#8211;12 t)</td></tr>
-          <tr><td>Computed &#8212; Weibull fleet model (V3)</td><td>Quarterly and monthly oil displacement (b/d) and primary energy balance (TWh) from China&#8217;s EV fleet; covers passenger cars (BEV/PHEV/EREV) and trucks &ge; 3.5 t</td></tr>
+          <tr><td>Computed &#8212; Weibull fleet model (V1.4)</td><td>Quarterly and monthly oil displacement (b/d) and primary energy balance (TWh) from China&#8217;s EV fleet; covers passenger cars (BEV/PHEV/EREV) and trucks &ge; 3.5 t</td></tr>
           <tr><td>NEA (National Energy Administration, China)</td><td>Annual cumulative new-type battery storage capacity (GW, GWh) and duration ratio; updated once per year from the NEA year-end press conference</td></tr>
         </tbody>
       </table>
@@ -996,11 +996,11 @@
       <p>The projection is rebuilt automatically each month when new CPCA data is available. Parameters will shift as the adoption curve evolves.</p>
       <p>The EV sales data and the concept behind the transition charts are the work of <a href="https://x.com/leRaffl" target="_blank" rel="noopener">@leRaffl</a>, who tracks EV adoption and publishes comparable S-curve trajectories for more than 40 markets worldwide. His <a href="https://leraffl.github.io/LeRaffl-Gallery/" target="_blank" rel="noopener">LeRaffl Gallery</a> is the primary reference for anyone following the global EV transition at market level.</p>
 
-      <p id="fuel-savings-method"><strong>EV oil displacement model (V3)</strong></p>
+      <p id="fuel-savings-method"><strong>EV oil displacement model (V1.4)</strong></p>
       <div class="ev-meth">
 
         <h3>1. What the section shows</h3>
-        <p>The charts show how much fuel China&#8217;s growing fleet of electric vehicles is not burning. The model covers passenger cars (BEV, PHEV, EREV) and trucks weighing 3.5 tonnes or more. All displacement figures are in barrels per day of fuel: gasoline for cars, diesel for trucks. Five charts are shown: monthly gasoline displacement by passenger cars; monthly primary energy balance for cars; combined quarterly displacement for cars plus trucks; quarterly displacement for trucks only; and the quarterly primary energy balance for cars plus trucks together. The annual tile shows the full-year total in million barrels, plus the crude oil equivalent. Full documentation: <a href="https://hdv-test.vercel.app" target="_blank" rel="noopener">hdv-test.vercel.app</a>.</p>
+        <p>The charts show how much fuel China&#8217;s growing fleet of electric vehicles is not burning. The model covers passenger cars (BEV, PHEV, EREV) and trucks weighing 3.5 tonnes or more. All displacement figures are in barrels per day of fuel: gasoline for cars, diesel for trucks. Five charts are shown: monthly gasoline displacement by passenger cars; monthly primary energy balance for cars; combined quarterly displacement for cars plus trucks; quarterly displacement for trucks only; and the quarterly primary energy balance for cars plus trucks together. The annual tile shows the full-year total in million barrels, plus the crude oil equivalent. Full documentation: <a href="https://doiennoson.github.io/HDV-Test/" target="_blank" rel="noopener">doiennoson.github.io/HDV-Test/</a>.</p>
 
         <h3>2. Data</h3>
         <p>Passenger car sales come from CPCA (China Passenger Car Association), monthly, broken down by BEV, PHEV, and EREV. The series starts in November 2016. Truck sales come from the ICCT Global EV Market Monitor, quarterly, broken down by heavy trucks (above 12 t GVW) and medium trucks (3.5 to 12 t GVW). The series starts in Q1 2020.</p>
@@ -1017,7 +1017,7 @@
           <tbody>
             <tr><td>Annual mileage</td><td>95,900 km (weighted: 73% tractor-trailers 119,000 km + 27% dump trucks 33,500 km)</td><td>42,000 km</td></tr>
             <tr><td>Diesel consumption</td><td>36.6 L/100 km (weighted CHTC test cycle)</td><td>11.0 L/100 km</td></tr>
-            <tr><td>Displacement factor &delta;</td><td>0.78 (diesel share of fleet km; 22% run on LNG)</td><td>1.0</td></tr>
+            <tr><td>Diesel share</td><td>0.78 (diesel share of fleet km; 22% run on LNG)</td><td>1.0</td></tr>
             <tr><td>Electricity consumption</td><td>145.0 kWh/100 km</td><td>28.7 kWh/100 km</td></tr>
             <tr><td>Source</td><td colspan="2">ICCT ID-637; Peng et al. 2024</td></tr>
           </tbody>
@@ -1037,21 +1037,24 @@
         <p>Electricity consumption: 16.0 kWh/100 km (cars), 145.0 kWh/100 km (heavy trucks), 28.7 kWh/100 km (medium trucks). Net savings: PE_saved minus PE_added.</p>
 
         <h3>7. What the model excludes</h3>
-        <p><strong>Buses.</strong> Not in the model or the charts. A separate estimate based on official data puts diesel displacement by battery-electric city buses at about 22 million barrels in 2025, or roughly 60,000 barrels per day (about 0.06 mb/d crude equivalent). Including buses raises the 2026 annual total from roughly 308.6 to about 331 million barrels of fuel, and from 296.6 to about 318 million barrels crude equivalent. See the annual tile note.</p>
+        <p><strong>Buses.</strong> Not in the model or the charts. A separate estimate based on official data puts diesel displacement by battery-electric city buses at about 22 million barrels in 2025, or roughly 60,000 barrels per day (about 21 million barrels crude equivalent). Including buses raises the 2026 annual total from roughly 308.6 to about 331 million barrels of fuel, and from 296.6 to about 318 million barrels crude equivalent. See the annual tile note.</p>
+        <p><strong>Intercity coaches.</strong> 61,300 new-energy vehicles at end-2025 (MoT Statistical Bulletin 2025); mileage and fuel use are not documented.</p>
         <p><strong>Two- and three-wheelers.</strong> Several hundred million units in China; a large part of the substitution predates the CPCA series. Fleet survival curves and consistent baseline fuel figures are not available to this model.</p>
         <p><strong>Light commercial vehicles below 3.5 t.</strong> Not captured in the CPCA series; no consistent monthly time series available.</p>
 
         <h3>8. Comparison with other estimates</h3>
         <p>The IEA expects EVs to save around 1.5 mb/d of oil in China in 2026, across all road vehicles including two- and three-wheelers and light commercial vehicles (WEO 2026, Box 1.3). For 2025 it gives around 1.0 mb/d (cars 0.65, trucks 0.19, two- and three-wheelers 0.09, buses 0.05 mb/d, in gasoline equivalent; GEO 2026). This model gives about 0.85 mb/d of fuel for cars and trucks in 2026. Banca d&#8217;Italia (QEF 1080, 2026) puts passenger car displacement in China at 0.46 mb/d in 2025; this model gives 0.48 mb/d for 2025 when plug-in hybrids are counted as fully electric.</p>
+        <p>Kpler estimates gasoline displacement in China at around 640,000 to 650,000 barrels per day in 2026. Its methodology is not public.</p>
+        <p style="font-size:0.82rem;color:var(--text2)">IEA figures: Based on IEA data from IEA (2026) Global EV Outlook 2026, <a href="https://www.iea.org/data-and-statistics" target="_blank" rel="noopener">https://www.iea.org/data-and-statistics</a></p>
 
         <h3>9. Sources</h3>
         <ul class="meth-src-list">
           <li>Bencivelli et al. (2026). Electric vehicle adoption and shrinking China&#8217;s oil footprint. Banca d&#8217;Italia QEF No. 1080.</li>
           <li>Ember (2026). EV Sales Methodology.</li>
           <li>Ge, S., Deng, Y., Ma, M. (2026). Quantifying real-world energy use and CO&#8322; emissions of electric vehicles. arXiv:2605.29266.</li>
-          <li>IEA (2026). Global EV Outlook 2026 and World Energy Outlook 2026, Box 1.3.</li>
+          <li>IEA (2026). Global EV Outlook 2026 and World Energy Outlook 2026, Box 1.3. <span style="font-size:0.82rem;color:var(--text2)">Based on IEA data from IEA (2026) Global EV Outlook 2026, <a href="https://www.iea.org/data-and-statistics" target="_blank" rel="noopener">https://www.iea.org/data-and-statistics</a></span></li>
           <li>IEA (2026). Refinery Margin Methodology, June 2026 (Singapore yield table, heavy sour coking).</li>
-          <li>ICCT (2026). ID-637: Zero-emission heavy-duty vehicles in China: performance and fuel use, November 2026.</li>
+          <li>Liu, X., Basma, H., Musa, A., Rodr&#237;guez, F. et al. (2026). Cost-effectiveness of decarbonization technologies and pathways for China&#8217;s heavy-duty vehicles in the 2030&#8211;2035 time frame. ICCT, ID-637.</li>
           <li>ICCT (2026). Global EV Market Monitor.</li>
           <li>JEC (2020). JEC Well-to-Wheels Report v5. Pathways COG1 (petrol) and diesel.</li>
           <li>Liu, J., Zhou, N., Ma, M., You, K. (2026). Decarbonizing China&#8217;s private passenger vehicles. <em>Applied Energy</em> 415, 127923. <a href="https://doi.org/10.1016/j.apenergy.2026.127923" target="_blank" rel="noopener">DOI</a></li>
@@ -3084,6 +3087,13 @@
       if (elCrudeMbd) elCrudeMbd.textContent = `(${crudeMbd} mb/d)`;
       if (elSub)      elSub.textContent      =
         `Cars: actual to ${pkwUntil} · Trucks ≥ 3.5 t: actual to ${hdvUntil} · remainder projected at latest sales`;
+
+      const topLabel = document.getElementById('kpi-ev-annual-label');
+      const topValue = document.getElementById('kpi-ev-annual-value');
+      const topDelta = document.getElementById('kpi-ev-annual-delta');
+      if (topLabel) topLabel.textContent = `EV Oil Displacement ${year} (est.)`;
+      if (topValue) topValue.textContent = `${crudeMb} mb`;
+      if (topDelta) topDelta.textContent = `crude equiv. · ${crudeMbd} mb/d`;
     }
 
     evInitCombined().catch(err => console.warn('EV combined charts failed:', err));
