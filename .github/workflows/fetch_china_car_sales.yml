@@ -29,9 +29,9 @@ jobs:
         if: steps.fetch.outputs.updated == 'true'
         run: python scripts/build_car_projection.py
 
-      - name: Compute fuel savings model
+      - name: Run EV oil displacement pipeline
         if: steps.fetch.outputs.updated == 'true'
-        run: python scripts/compute_fuel_savings.py
+        run: python scripts/ev/05_checks.py
 
       - name: Commit and push if updated
         if: steps.fetch.outputs.updated == 'true'

@@ -1,0 +1,69 @@
+# HDV + PKW Oil Displacement Model — Parameter Configuration
+# Stand: 2026-12-25
+# Grundlage: Konzept v8 (PKW P1–P4, 25.12.2026) + HDV-Entscheidungen 24.12.2026
+# CEM-Adaption: Pfade auf data/transport/ umgestellt (29.12.2026)
+
+heavy:
+  f_ice_l_100km: 36.6          # L/100km; ID-637 Tab. A1, CHTC; gewichtet 73% Sattelzug + 27% Kipper 16-20t (E)
+  f_ice_sensitivity: 40.6      # L/100km; obere Sensitivität: Kipper 25-31t (E)
+  km_year: 95915               # I, 27.12.2026: ID-637 Tab. C1, 0,73 × 119.000 (Sattelzug 46–49 t) + 0,27 × 33.500 (Kipper 16–20 t); untere Sensitivität 65.000 (CATARC via ID-455)
+  km_year_low: 65000           # untere Sensitivität; CATARC via ICCT ID-455 (Zhao & Ren 2022)
+  delta: 0.78                  # Verdrängungsfaktor; Kilometeranteil Gas-Lkw 2024: ~22% (C)
+  kwh_100km: 145.0             # kWh/100km; gewichtet: (0.73×169.0)+(0.27×81.3); ID-637 Tab. B2 (H)
+  weibull_k: 2.5               # Formparameter; Analogie PKW-Modell
+  weibull_lambda: 9.8          # Skalenparameter (Jahre); Median 8.5J (Peng et al. 2024)
+
+medium:
+  f_ice_l_100km: 11.0          # L/100km; ID-637 Tab. A1, Solo-Lkw 3.5-4.5t (F)
+  km_year: 42000               # km/Jahr; ID-637 Tab. C1, Solo-Lkw 3.5-4.5t (F)
+  delta: 1.0                   # kein nennenswerter Gas-Anteil (F)
+  kwh_100km: 28.7              # kWh/100km; ID-637 Tab. B2, Solo-Lkw 3.5-4.5t (H)
+  weibull_k: 2.5               # Formparameter; Analogie PKW-Modell
+  weibull_lambda: 11.0         # Skalenparameter (Jahre); Median 9.5J Cargo-Truck (Peng et al. 2024)
+
+pkw:
+  km_year: 12300               # km/Jahr; Ou et al. 2019 (169.296 Pkw, 82 Städte) / Ember (P1)
+  uf: 0.55                     # elektrischer Fahranteil PHEV + EREV; Ember / NEV Big Data 2024 (P3)
+  delta: 1.0                   # P6, 27.12.2026: kein Abschlag, wie IEA, Banca d'Italia, Ember
+  f_ice_l_100km: 6.2           # L/100km Benzin
+  e_bev_kwh_100km: 16.0        # kWh/100km Elektro
+  lhv_petrol_kwh_l: 8.92       # Heizwert Benzin
+  wtt_petrol: 1.24             # Well-to-Tank-Faktor Benzin; JEC WTW v5, COG1-Pfad
+  weibull_k: 2.5
+  weibull_lambda: 14.9         # Jahre; Median Verschrottung ~12,9 Jahre
+
+constants:
+  litres_per_barrel: 158.99    # identisch PKW-Modell
+  lhv_diesel_kwh_l: 9.80      # Heizwert Diesel (physikalische Konstante)
+  wtt_diesel: 1.26             # Well-to-Tank-Faktor Diesel; JEC WTW v5, DOF1-Pfad (H)
+  crude_per_fuel_bbl: 0.961    # Verarbeitungsgewinn 4,1 %; IEA Refinery Margin Methodology Juni 2026, asiatische Coking-Raffinerie; Spanne 0,941–0,980
+  crude_per_fuel_bbl_low: 0.941   # 6,3 % Verarbeitungsgewinn, EIA USA
+  crude_per_fuel_bbl_high: 0.980  # 2 % Verarbeitungsgewinn, vorsichtig
+
+annual_estimate:
+  year: 2026                   # Kachel-Jahr; wird von Hand umgestellt
+
+# Netzfaktor GF — Stützwerte identisch compute_fuel_savings.py (F3)
+# Zwischenjahre werden linear interpoliert (wie im PKW-Skript)
+grid_factor:
+  2020: 2.10
+  2025: 1.80
+  2030: 1.50
+  2035: 1.30
+  2040: 1.15
+  2060: 1.03
+
+# Eingabedateien (relativ zu data/transport/ im CEM)
+input_files:
+  icct_sales: "ICCT-regional-sales_China_2020-2026_abruf261224.csv"
+  pkw_sales:  "china_car_sales_retail.csv"
+
+# Berechnete Ausgaben (data/transport/) — feste Namen mit ev_-Präfix
+output_files:
+  pkw_fuel_savings: "ev_fuel_savings_pkw.csv"
+
+# Rechenregeln (Umsetzungsplan F1-F3)
+rules:
+  full_quarter_counting: true  # F1: Quartalsverkäufe zählen voll im Kaufquartal
+  eta_availability: false      # F2: kein Verfügbarkeitsfaktor
+  separate_charging_losses: false  # F3: Ladeverluste nicht gesondert
