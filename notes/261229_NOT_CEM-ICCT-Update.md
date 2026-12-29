@@ -1,6 +1,6 @@
 # ICCT-Lkw-Daten: Update-Verfahren
 
-**Datenquelle:** ICCT Global EV Market Monitor — Zero-emission vehicle sales by segment, China
+**Datenquelle:** ICCT Global EV Market Monitor, Zero-emission vehicle sales by segment, China
 **Erscheinungsrhythmus:** quartalsweise, ca. 6–8 Wochen nach Quartalsende
 **Wo prüfen:** https://theicct.org/data-tools/global-ev-market-monitor/
 
@@ -25,7 +25,7 @@ ICCT-regional-sales_China_2020-2026-Q3_abruf270215.csv
 **2. Datei ablegen**
 
 ```
-data/transport/icct_raw/ICCT-regional-sales_China_2020-YYYY_arufdatumYYMMDD.csv
+data/transport/icct_raw/ICCT-regional-sales_China_2020-YYYY_abrufdatumYYMMDD.csv
 ```
 
 Die alte Datei kann im Verzeichnis bleiben (kein Konflikt), solange sie nicht
@@ -62,7 +62,7 @@ git push
 
 Das Skript prüft automatisch, ob Q2 2026 identische Werte hat wie beim ersten
 Einpflegen (heavy=96157, medium=61817). Falls ICCT diese Periode rückwirkend
-korrigiert, bricht das Skript mit FEHLER ab — das ist gewollt. In diesem Fall:
+korrigiert, bricht das Skript mit FEHLER ab. Das ist gewollt: Die Datei wird ohnehin von Hand eingespielt, der Fehler fällt beim eigenen Prüflauf auf. In diesem Fall:
 
 - Neue Werte aus der CSV ablesen
 - `CHECK_HEAVY` und `CHECK_MEDIUM` in `scripts/ev/01_load_icct.py` aktualisieren
